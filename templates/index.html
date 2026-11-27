@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Academic Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <header class="chat-header">
+
+            <div class="logo">🤖</div>
+
+            <div class="header-text">
+
+                <h2>Smart Academic Assistant</h2>
+
+                <p>
+                    <span class="online-dot"></span>
+                    Online • Academic Support
+                </p>
+
+            </div>
+
+            <button class="clear-button"
+                    onclick="clearChat()"
+                    title="Clear Chat">
+                ↻
+            </button>
+
+        </header>
+
+        <div class="chat-box" id="chat-box">
+
+            <div class="welcome-section">
+
+                <div class="welcome-icon">🎓</div>
+
+                <h1>How can I help you?</h1>
+
+                <p>Your Digital Learning Partner</p>
+
+                <div class="suggestions">
+
+                    <button onclick="quickAsk('Show today timetable')">
+                        <span>📅</span>
+                        Today's Classes
+                    </button>
+
+                    <button onclick="quickAsk('Show weekly timetable')">
+                        <span>📋</span>
+                        Weekly Timetable
+                    </button>
+
+                    <button onclick="quickAsk('Show all professors')">
+                        <span>👨‍🏫</span>
+                        Faculty Details
+                    </button>
+
+                    <button onclick="quickAsk('What is my next class?')">
+                        <span>⏰</span>
+                        Next Class
+                    </button>
+
+                    <button
+                        style="grid-column: 1 / -1;"
+                        onclick="quickAsk('Show all floors and rooms')">
+                        <span>🏢</span>
+                        Floors & Rooms
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="bot-message">
+                Hello! Welcome to Smart Academic Assistant.
+                Ask me about timetables, faculty details,
+                subjects, classrooms and floors.
+            </div>
+
+        </div>
+
+        <div class="input-section">
+
+            <div class="chat-input">
+
+                <input type="text"
+                       id="message"
+                       placeholder="Ask me anything..."
+                       autocomplete="off">
+
+                <button onclick="sendMessage()"
+                        class="send-button"
+                        aria-label="Send message">
+                    ➤
+                </button>
+
+            </div>
+
+            <p class="footer">
+                Smart Academic Assistant • Your Digital Learning Partner
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+
+</html>
